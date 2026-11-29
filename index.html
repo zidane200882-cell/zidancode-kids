@@ -60,7 +60,8 @@ function playFallback(txt){
     const part=chunks[idx++].trim();
     if(!part){next();return;}
     const lang=/[a-zA-Z]{4,}/.test(part)?'en':'ar';
-    aud=new Audio('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+lang+'&q='+encodeURIComponent(part));
+    if(!window._zkP){window._zkP=document.createElement('audio');window._zkP.referrerPolicy='no-referrer';document.body.appendChild(window._zkP);}
+    aud=window._zkP;aud.src='https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+lang+'&q='+encodeURIComponent(part);
     aud.onended=next;
     aud.onerror=()=>{if(navigator.onLine)return;
       let bar=document.getElementById("zk-tts-warn");
