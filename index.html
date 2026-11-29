@@ -1,4 +1,5 @@
-<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<!DOCTYPE html><html lang="ar" dir="rtl"><head>
+<meta name="referrer" content="no-referrer"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>زيدان كيدز 2026 — الصف الخامس الابتدائي | منظومة زيدان كود مايسترو</title><link rel="manifest" href="manifest.json"><script src="zk_lock_g5.js"></script>
 <style>
 :root{--bg:#020617;--card:#0f172a;--c2:#1e293b;--pri:#38bdf8;--gold:#fbbf24;--grn:#10b981;--txt:#f8fafc;--mut:#94a3b8;}
@@ -61,7 +62,7 @@ function playFallback(txt){
     const lang=/[a-zA-Z]{4,}/.test(part)?'en':'ar';
     aud=new Audio('https://translate.googleapis.com/translate_tts?ie=UTF-8&client=tw-ob&tl='+lang+'&q='+encodeURIComponent(part));
     aud.onended=next;
-    aud.onerror=()=>{
+    aud.onerror=()=>{if(navigator.onLine)return;
       let bar=document.getElementById("zk-tts-warn");
       if(!bar){
         bar=document.createElement("div");bar.id="zk-tts-warn";

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'zidancode-kids-g5-gold-v1';
+const CACHE_NAME = 'zidancode-kids-g5-gold-v3';
 const ASSETS = ['./', './index.html', './manifest.json'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
